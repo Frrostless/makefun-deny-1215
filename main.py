@@ -149,12 +149,6 @@ def draw():
     poly(d, [(116, 138), (236, 120), (248, 216), (128, 234)], (190, 220, 224))
     ellipse(d, 182, 158, 26, 26, (244, 190, 80))
     poly(d, [(128, 234), (182, 182), (214, 210), (248, 216)], (120, 170, 130))
-    # a lampshade askew, right side
-    line(d, [(884, 560), (884, 300)], INK, 8)
-    poly(d, [(848, 282), (920, 282), (946, 368), (822, 368)],
-         (244, 178, 92), INK, 6)
-    line(d, [(822, 368), (946, 368)], (214, 140, 64), 6)
-    ellipse(d, 884, 566, 52, 12, INK)
 
     # --- sofa -------------------------------------------------------
     # backrest
@@ -186,12 +180,6 @@ def draw():
              (596, 592), (650, 656), (694, 616), (700, 716), (620, 756),
              (420, 756)], SOFA_D, INK, 6)
     # ripped flaps bursting outward
-    torn_flap(d, (380, 656), (196, 566), 46, CUSHION)
-    torn_flap(d, (648, 652), (836, 556), 46, CUSHION)
-    torn_flap(d, (404, 616), (300, 452), 34, SOFA_L)
-    torn_flap(d, (626, 612), (734, 446), 34, SOFA_L)
-    torn_flap(d, (356, 700), (222, 716), 30, SOFA_D)
-    torn_flap(d, (676, 700), (812, 722), 30, SOFA_D)
     # burst seam: dashed stitching sprung open along the shell rim
     for i in range(11):
         x = 356 + i * 32
@@ -210,6 +198,13 @@ def draw():
     fluff_cloud(d, 330, 668, 130, 74, 11)
     fluff_cloud(d, 694, 668, 130, 74, 12)
     fluff_cloud(d, 512, 716, 210, 84, 13)
+    # ripped fabric flaps fly out over the stuffing, tips clear of it
+    torn_flap(d, (380, 656), (196, 566), 46, CUSHION)
+    torn_flap(d, (648, 652), (836, 556), 46, CUSHION)
+    torn_flap(d, (404, 616), (300, 452), 34, SOFA_L)
+    torn_flap(d, (626, 612), (734, 446), 34, SOFA_L)
+    torn_flap(d, (356, 700), (222, 716), 30, SOFA_D)
+    torn_flap(d, (676, 700), (812, 722), 30, SOFA_D)
 
     # --- the dog ------------------------------------------------------
     # tail thumping out to the right, wag arcs
@@ -308,6 +303,18 @@ def draw():
                              (452, 566, 428, 500)):
         line(d, [(x0, y0), ((x0 + x1) / 2 + 14, (y0 + y1) / 2), (x1, y1)],
              (250, 240, 210), 4)
+
+    # deadpan denial, editorial-cartoon style
+    poly(d, [(648, 176), (596, 268), (700, 188)], (255, 255, 255), INK, 6)
+    rrect(d, 556, 48, 986, 196, 44, (255, 255, 255), INK, 7)
+    try:
+        font = ImageFont.truetype(
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", sc(38))
+    except Exception:
+        font = ImageFont.load_default(size=sc(38))
+    d.multiline_text((sc(771), sc(122)), "It was like that\nwhen I got here.",
+                     font=font, fill=INK, anchor="mm", align="center",
+                     spacing=sc(8))
 
     img = img.resize((W, H), Image.LANCZOS)
     return img
