@@ -96,15 +96,15 @@ def fluff_cloud(d, cx, cy, rx, ry, seed, outline=True):
     if outline:
         poly(d, blob_pts(cx, cy, rx, ry, seed, 0.10), None)
         # scalloped bottom edge hints
-        for i in range(5):
-            x = cx - rx * 0.7 + i * rx * 0.35
-            arc(d, x, cy + ry * 0.55, rx * 0.2, ry * 0.32, 15, 165,
+        for i in range(4):
+            x = cx - rx * 0.62 + i * rx * 0.42
+            arc(d, x, cy + ry * 0.5, rx * 0.17, ry * 0.3, 25, 155,
                 FLUFF_SH, 4)
     # soft inner shading arcs
-    for i in range(3):
-        x = cx + rnd.uniform(-0.5, 0.5) * rx
-        y = cy + rnd.uniform(-0.3, 0.3) * ry
-        arc(d, x, y, rx * 0.22, ry * 0.3, 200, 340, FLUFF_SH, 4)
+    for i in range(2):
+        x = cx + rnd.uniform(-0.45, 0.45) * rx
+        y = cy + rnd.uniform(-0.25, 0.25) * ry
+        arc(d, x, y, rx * 0.16, ry * 0.24, 210, 330, FLUFF_SH, 4)
 
 
 def torn_flap(d, base, tip, width, fill):
@@ -151,8 +151,9 @@ def draw():
     poly(d, [(128, 234), (182, 182), (214, 210), (248, 216)], (120, 170, 130))
     # a lampshade askew, right side
     line(d, [(884, 560), (884, 300)], INK, 8)
-    poly(d, [(828, 308), (916, 268), (952, 356), (856, 392)],
+    poly(d, [(848, 282), (920, 282), (946, 368), (822, 368)],
          (244, 178, 92), INK, 6)
+    line(d, [(822, 368), (946, 368)], (214, 140, 64), 6)
     ellipse(d, 884, 566, 52, 12, INK)
 
     # --- sofa -------------------------------------------------------
@@ -185,10 +186,12 @@ def draw():
              (596, 592), (650, 656), (694, 616), (700, 716), (620, 756),
              (420, 756)], SOFA_D, INK, 6)
     # ripped flaps bursting outward
-    torn_flap(d, (368, 640), (262, 540), 34, CUSHION)
-    torn_flap(d, (660, 636), (772, 528), 34, CUSHION)
-    torn_flap(d, (430, 612), (372, 486), 26, SOFA_L)
-    torn_flap(d, (604, 608), (668, 478), 26, SOFA_L)
+    torn_flap(d, (380, 656), (196, 566), 46, CUSHION)
+    torn_flap(d, (648, 652), (836, 556), 46, CUSHION)
+    torn_flap(d, (404, 616), (300, 452), 34, SOFA_L)
+    torn_flap(d, (626, 612), (734, 446), 34, SOFA_L)
+    torn_flap(d, (356, 700), (222, 716), 30, SOFA_D)
+    torn_flap(d, (676, 700), (812, 722), 30, SOFA_D)
     # burst seam: dashed stitching sprung open along the shell rim
     for i in range(11):
         x = 356 + i * 32
@@ -200,16 +203,21 @@ def draw():
     line(d, spring, (120, 124, 132), 6)
 
     # fluff mound behind/around where the dog will sit
+    # stuffing bursting out behind the dog, haloing the torso
+    fluff_cloud(d, 316, 560, 104, 88, 14)
+    fluff_cloud(d, 708, 556, 104, 88, 15)
+    fluff_cloud(d, 512, 500, 150, 70, 16)
     fluff_cloud(d, 330, 668, 130, 74, 11)
     fluff_cloud(d, 694, 668, 130, 74, 12)
     fluff_cloud(d, 512, 716, 210, 84, 13)
 
     # --- the dog ------------------------------------------------------
     # tail thumping out to the right, wag arcs
-    poly(d, blob_pts(742, 742, 118, 44, 21, 0.2), GOLD, INK, 6)
-    poly(d, blob_pts(812, 726, 58, 34, 22, 0.2), CREAM)
-    for r in (58, 88):
-        arc(d, 806, 700, r, r * 0.72, -52, 18, INK, 5)
+    poly(d, blob_pts(756, 716, 104, 52, 21, 0.22), GOLD, INK, 6)
+    poly(d, blob_pts(822, 678, 62, 44, 22, 0.22), GOLD_L, INK, 5)
+    poly(d, blob_pts(846, 646, 36, 30, 23, 0.2), CREAM)
+    for r in (52, 82):
+        arc(d, 838, 640, r, r * 0.8, -58, 6, INK, 5)
 
     # haunches spread proudly in the fluff
     ellipse(d, 392, 700, 108, 96, GOLD, INK, 7)
